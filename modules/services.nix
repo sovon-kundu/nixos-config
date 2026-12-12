@@ -3,13 +3,13 @@
 {
   # Enable the X11 windowing system.
   services.xserver.enable = true;
+  services.xserver.displayManager.lightdm.enable = false;
 
-  # LightDM
-  services.xserver.displayManager.lightdm = {
+  # SDDM
+  services.displayManager.sddm = {
     enable = true;
-    greeters.gtk.enable = true;
+    wayland.enable = true;
   };
-
 
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true; 

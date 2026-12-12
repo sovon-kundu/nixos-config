@@ -15,6 +15,10 @@ in
 
 {
 
+  virtualisation.virtualbox.host.enable = true;
+  users.extraGroups.vboxusers.members = [ "sovon" ];
+  virtualisation.virtualbox.guest.enable = true;
+
   nixpkgs.config.allowUnfree = true;
 
   programs.starship = {
@@ -41,6 +45,7 @@ in
 
     # Text editors
     vim
+    gnome-text-editor
 
     # File managers
     nautilus
@@ -82,11 +87,11 @@ in
     clang-tools
     lua-language-server
     quickshell
+    jdk25
 
     # Office tools
     libreoffice
     papers
-    gnome-text-editor
     onlyoffice-wrapped
 
     # Monitoring and system information
@@ -99,6 +104,7 @@ in
     # File viewing and text utilities
     bat
     ripgrep
+
   ]) ++ (with unstable; [
     # Browsers
     brave-origin
