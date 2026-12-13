@@ -4,7 +4,7 @@
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
 
     pixie-sddm = {
-      url = "github:xCaptaiN09/pixie-sddm";
+      url = "https://github.com/xCaptaiN09/pixie-sddm/archive/main.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
