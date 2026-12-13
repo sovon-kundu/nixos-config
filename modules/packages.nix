@@ -17,13 +17,13 @@ let
 in
 
 {
-
-  virtualisation.virtualbox.host.enable = true;
-  users.extraGroups.vboxusers.members = [ "sovon" ];
-  virtualisation.virtualbox.guest.enable = true;
-
+  # Allows non-open-source software such as Spotify and VS Code
   nixpkgs.config.allowUnfree = true;
 
+  virtualisation.virtualbox.host.enable = true;     # Let virtual machines run
+  users.extraGroups.vboxusers.members = [ "sovon" ];    # Give the user 'sovon' access to use virtualbox fetures
+
+  # Enable Bash or Zsh prompt
   programs.starship = {
     enable = true;
     enableBashIntegration = true;
@@ -42,7 +42,6 @@ in
 
     # Shell and terminal
     kitty
-    starship
     fastfetch
     psmisc
 

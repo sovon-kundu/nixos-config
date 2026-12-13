@@ -17,6 +17,7 @@
       ./modules/fonts.nix
       ./modules/audio.nix
       ./modules/bluetooth.nix
+      ./modules/locale.nix
     ];
 
   #  Enable flake

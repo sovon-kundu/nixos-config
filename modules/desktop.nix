@@ -7,6 +7,9 @@
     xwayland.enable = true;
   };
 
+  # Let hyprlock check your password
+  security.pam.services.hyprlock = { };
+
   # Graphics
   hardware.graphics.enable = true;
 
