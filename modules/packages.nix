@@ -1,7 +1,10 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 let
-  unstable = import <nixos-unstable> { config = config.nixpkgs.config; };
+  unstable = import inputs.nixpkgs-unstable {
+    system = pkgs.stdenv.hostPlatform.system;
+    config = config.nixpkgs.config;
+  };
   onlyoffice-wrapped = pkgs.symlinkJoin {
     name = "onlyoffice-desktopeditors";
     paths = [ pkgs.onlyoffice-desktopeditors ];
@@ -78,6 +81,7 @@ in
 
     # User pkg
     xdg-user-dirs
+    spotify
 
     # Development tools
     git
